@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contador</title>
+</head>
+<body>
+
+  <section>
+    
+    <h1>alert em :  5/15/30/60/100/200/400/1000</h1>
+    
+    <p>0</p>
+    
+    <button onclick="ma()">mais</button>
+    <button onclick="me()">menos</button>
+    <button onclick="mu()">dobro</button>
+    <button onclick="di()">dividir</button>
+    <button onclick="ra()">raiz</button>
+    <button onclick="po()">porcentagem</button>
+    <button onclick="ze()">zerar</button>
+
+  </section>
+
+  <style>
+    *{
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body{
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background-color: dimgrey;
+        transition: 1s;
+    }
+    section{
+        background-color: rgb(243, 152, 4);
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+        transition: 1s;
+    }
+    button{
+        border: none;
+        background-color: rgb(134, 149, 233);
+        font-size: 15px;
+    }
+    button:hover{
+        background-color: rgb(55, 55, 202);
+        font-size: 17px;
+        border-radius: 5px;
+         box-shadow: 1px 1px 10px black;
+    }
+    button:active{
+        background-color: rgb(62, 62, 175);
+        font-size: 15px;
+    }
+    p{
+        font-size: 70px;
+        background-color: rgb(124, 123, 124);
+    }
+  </style>
+
+  <script>
+    let numero = 0;
+    let p = document.querySelector("p")
+    let body = document.querySelector("body")
+    let sections = document.querySelector("section")
+    let button = document.querySelector("button")
+
+    function ma() {
+        numero++
+        tela()
+    }
+    function me() {
+        numero--
+        tela()
+    }
+    function mu() {
+        if (numero < 400 && numero > -400) {
+        numero *= 2;
+        tela();
+        }
+        else { }
+    }
+    function di() {
+        numero /= 2
+        tela()
+    }
+    function ra() {
+        numero = Math.sqrt(numero)
+        tela()
+    }
+    function po() {
+        numero = numero *0.1
+        tela()
+    }
+    function ze() {
+        numero = 0
+        tela()
+    }
+    function tela() {
+       p.innerText = numero
+       if  (numero == 5 || numero == -5) {
+       alert("Este é meu contador. Bem-vindo a ele!")
+       }
+       else if  (numero == 15 || numero == -15) {
+       alert("Por enquanto, tudo bem, mas e depois ?")
+       }
+       else if  (numero == 30 || numero == -30) {
+       alert("Este é o terceiro alerta. Até onde você pode chegar?")
+       }
+       else if  (numero == 60 || numero == -60) {
+       alert("Esta é, tecnicamente, a metade dos alertas")
+       }
+       else if  (numero == 100 || numero == -100) {
+       alert("Os botões de dividir, raiz e porcentagem são os mais úteis")
+       }
+       else if  (numero == 200 || numero == -200) {
+       alert("Já passou mais de 3 horas fazendo algo como isso?")
+       }
+       else if  (numero == 400 || numero == -400) {
+       alert("Ok, a partir de agora não pode mais dobrar. Não tente usar o botão de inspecionar, por favor.")
+       }
+       else if  (numero == 1000 || numero == -1000) {
+       alert("Ok, este é o final dos alertas. Se quiser, pode continuar brincando com o contador ")
+       }
+       else if (numero > 0) {
+        p.style.backgroundColor = "green"
+        body.style.backgroundColor = "lightgreen"
+       }
+       else if (numero < 0) {
+        p.style.backgroundColor = "red"
+        body.style.backgroundColor = "lightcoral"
+       }
+       
+       else {
+        p.style.backgroundColor = "rgb(124, 123, 124)"
+        body.style.backgroundColor = "dimgrey"
+       }
+
+    }
+    tela()
+
+  </script>
+
+</body>
+</html>
